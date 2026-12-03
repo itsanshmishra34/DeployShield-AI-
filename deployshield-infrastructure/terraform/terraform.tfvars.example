@@ -1,0 +1,16 @@
+# Copy to terraform.tfvars and populate with your own AWS & GitHub values.
+# Never commit real ARNs, secrets, or account-specific identifiers to Git.
+
+project_name        = "deployshield"
+environment         = "production"
+aws_region          = "us-east-1"
+vpc_cidr            = "10.42.0.0/16"
+github_repository   = "your-org/deployshield-backend"
+github_branch       = "main"
+container_image_tag = "latest"
+desired_count       = 1
+enable_dynamodb     = false
+acm_certificate_arn = ""
+gemini_secret_arn   = ""
+log_retention_days  = 30
+frontend_origin = "https://frontend.example.invalid"

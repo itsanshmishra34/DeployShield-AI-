@@ -1,0 +1,11 @@
+# Project abstract
+
+Reliable software delivery requires evidence that an application still performs the work its users depend on. A process can accept network connections, return a healthy status and produce normal-looking infrastructure metrics while a newly introduced defect prevents an order from completing. This gap is especially consequential for teams that deploy frequently and have limited staff available to correlate release changes with business outcomes.
+
+DeployShield AI is a competition prototype for business-aware release protection. Its reference application, ShieldMart, contains two executable checkout implementations in a single Node.js process. Under the default policy, a candidate begins with ten percent of routed traffic. The protection engine records health checks and synthetic customer transactions, validates order integrity and tracks consecutive failures. When the candidate fails twice and the stable control succeeds, the engine restores stable traffic. Three consecutive successful recovery transactions provide explicit evidence that the protected journey works again. A failure shared by both versions can instead generate an escalated incident. A healthy candidate can advance through evidence-gated traffic stages.
+
+The operator console exposes request-level evidence, traffic decisions, order records and incident reports. Gemini can summarize recorded evidence when configured. A labelled deterministic diagnosis remains available when the model is unavailable. Firebase Authentication and Cloud Firestore support access to workspaces and long-lived project configuration. Container, CI and Terraform assets describe an AWS hosting path using Amazon ECS on Fargate, ECR, a load balancer and CloudWatch. The runtime demonstration exercises an application-level router.
+
+The intended contribution is a small, inspectable workflow connecting a customer-visible failure to a release decision and an independently checked recovery. Production impact, operating cost and behavior under realistic traffic require separate field evaluation.
+
+**Keywords** · progressive delivery, canary release, synthetic transaction, order integrity, verified recovery, incident diagnosis, cloud-native DevOps.

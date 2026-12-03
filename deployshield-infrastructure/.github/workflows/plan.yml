@@ -1,0 +1,65 @@
+name: Review infrastructure plan
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: infrastructure-production
+  cancel-in-progress: false
+env:
+  TF_IN_AUTOMATION: 'true'
+  TF_ROOT: terraform
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main'
+    environment: infrastructure-plan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.13.5
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - env:
+          STATE: ${{ vars.TF_BACKEND_CONFIG }}
+          INPUTS: ${{ secrets.TF_VARS_JSON }}
+        run: |
+          cd "$TF_ROOT"
+          printf '%s' "$STATE" > backend.hcl
+          printf '%s' "$INPUTS" > inputs.auto.tfvars.json
+          terraform init -backend-config=backend.hcl
+          terraform plan -out=review.tfplan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-plan
+          path: terraform/review.tfplan
+          retention-days: 1
+  apply:
+    needs: plan
+    runs-on: ubuntu-latest
+    environment: infrastructure-apply
+    steps:
+      - uses: actions/checkout@v6
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.13.5
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: reviewed-plan
+          path: terraform
+      - env:
+          STATE: ${{ vars.TF_BACKEND_CONFIG }}
+          APPROVED: ${{ vars.ENABLE_APPROVED_APPLY }}
+        run: |
+          test "$APPROVED" = true
+          cd "$TF_ROOT"
+          printf '%s' "$STATE" > backend.hcl
+          terraform init -backend-config=backend.hcl
+          terraform apply review.tfplan

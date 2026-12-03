@@ -1,0 +1,11 @@
+# DeployShield AI V2.0 · local Supabase edition
+
+The three folders are independent repositories. Upload their contents separately to GitHub. Treat earlier Firebase verification and historical architecture documents as records of the preceding release candidate. This setup supersedes their identity and database instructions.
+
+1. Install Node 24, Docker and the Supabase CLI. From deployshield-infrastructure run `supabase start`. The CLI applies the migration in supabase/migrations on a new local instance. Use `supabase status` to view the API URL, local mailbox URL and **publishable (or anon)** key. Keep secret/service-role keys out of frontend configuration.
+2. In deployshield-backend copy .env.example to .env. Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY to the local API URL and publishable key. Set FRONTEND_ORIGINS to http://localhost:5173. Run `npm ci`, `npm run build`, then `npm start`.
+3. In deployshield-frontend copy .env.example to .env.local. Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to the same values and VITE_API_BASE_URL to http://localhost:3000. Run `npm ci` and `npm run dev`. Open http://localhost:5173 in your browser.
+4. Register a disposable account. Open the confirmation link from the local Supabase mailbox in the same browser. Complete terms and onboarding. From Release Center open Presentation Mode, start the demo, open Incident Center and inspect the report and three recovery transactions. Use Release Comparison for a matched experiment. The canary operates inside the application process.
+5. Remote deployment needs authorized GitHub access, hosting, approved AWS spending and a reachable identity service. Google OAuth requires a configured Google client and matching callback URL. No hosted Supabase project was created. Pre-existing Firebase data has not been imported. Preserve source exports and verify an identity mapping before any migration.
+
+The SQL migration creates an isolated PostgreSQL schema with authenticated read/write functions and transactional role checks. The backend validates access tokens against Supabase Auth. Email verification is enabled in the local config. See the acceptance note at the root of the ZIP for this build's test boundaries.

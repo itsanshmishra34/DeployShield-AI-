@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judges’ questions and answers · DeployShield AI</title><link href="../fonts/fonts.css" rel="stylesheet"><link href="reader.css" rel="stylesheet">
+<script src="search-index.js" defer></script><script src="reader.js" defer></script></head><body>
+<a href="#article" class="skip">Skip to article</a>
+<header class="mast"><a class="brand" href="index.html">DeployShield <span>AI</span></a><span class="edition">Engineering documentation</span>
+<div class="search"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" autocomplete="off" placeholder="Search documentation" aria-controls="search-results">
+<div id="search-results" hidden aria-label="Search results"></div></div><a class="openapp" href="/">Open app ↗</a></header>
+<div class="frame"><aside class="sidebar"><button class="menubtn" aria-controls="doc-nav" aria-expanded="false">Browse documentation</button><nav id="doc-nav" aria-label="Documentation"><section><h2>Evaluation</h2><a href="index.html">Start here</a><a href="readme.html">Project overview</a><a href="competition_submission.html">Competition submission</a><a href="demo_guide.html">Live demo</a><a href="test_results.html">Test evidence</a><a href="judges_faq.html" aria-current="page">Judges’ FAQ</a></section><section><h2>Product</h2><a href="project_abstract.html">Project abstract</a><a href="problem_statement.html">Problem statement</a><a href="proposed_solution.html">Proposed solution</a><a href="innovation.html">Innovation</a><a href="business_impact.html">Business impact</a><a href="competitor_analysis.html">Platform comparison</a></section><section><h2>Engineering</h2><a href="architecture.html">Architecture</a><a href="tech_stack.html">Technology choices</a><a href="installation.html">Installation</a><a href="user_guide.html">User guide</a><a href="api_reference.html">API reference</a><a href="database_schema.html">Database schema</a><a href="aws_integration.html">AWS integration</a><a href="devops_pipeline.html">DevOps pipeline</a><a href="cost_estimation.html">Cost estimate</a></section><section><h2>Project record</h2><a href="security.html">Security</a><a href="privacy_policy.html">Privacy</a><a href="terms_and_conditions.html">Terms</a><a href="known_limitations.html">Known limitations</a><a href="future_scope.html">Roadmap</a><a href="changelog.html">Change record</a><a href="contributing.html">Contributing</a><a href="team.html">Team</a><a href="references.html">References</a></section><section><h2>Release candidate</h2><a href="acceptable_use_policy.html">Acceptable Use Policy</a><a href="release_checklist.html">Release Checklist</a><a href="deployment.html">Deployment</a><a href="environment_variables.html">Environment Variables</a><a href="final_verification.html">Final Verification</a></section></nav></aside>
+<main id="article" tabindex="-1"><div class="article-tools"><a href="source/JUDGES_FAQ.md" download>Download Markdown</a><button class="print" type="button">Print</button></div><article><h1 id="judges-questions-and-answers">Judges’ questions and answers</h1>
+<h2 id="1-why-protect-a-business-transaction">1. Why protect a business transaction?</h2>
+<p>The application can answer a probe while a customer cannot complete a purchase. Checking the final order observes the outcome that matters to this example.</p>
+<h2 id="2-what-is-the-original-contribution">2. What is the original contribution?</h2>
+<p>One inspectable loop connects a verified purchase, a control on the previous version, a traffic decision, fresh recovery checks and its incident report.</p>
+<h2 id="3-how-does-it-differ-from-codedeploy">3. How does it differ from CodeDeploy?</h2>
+<p>CodeDeploy can move real traffic between replacement task sets. DeployShield’s reference flow uses an in-process router and supplies its own e-commerce assertions.</p>
+<h2 id="4-why-is-http-200-insufficient">4. Why is HTTP 200 insufficient?</h2>
+<p>The health route exercises a different path from settlement. Even a successful response to an API call can contain a failing business metric.</p>
+<h2 id="5-what-is-a-synthetic-transaction">5. What is a synthetic transaction?</h2>
+<p>A controlled request that follows a defined journey using test data, with assertions on the resulting business state.</p>
+<h2 id="6-what-is-a-canary-deployment">6. What is a canary deployment?</h2>
+<p>It exposes a candidate to a limited share of traffic while evidence is collected before expanding or reversing exposure.</p>
+<h2 id="7-why-start-at-10">7. Why start at 10%?</h2>
+<p>It is the default policy for demonstration. The right initial exposure for a production service depends on volume, consequence and detection time.</p>
+<h2 id="8-does-ten-requests-guarantee-one-candidate-purchase">8. Does ten requests guarantee one candidate purchase?</h2>
+<p>No. The router samples weights randomly. A version-pinned probe is used when the evaluator needs repeatable candidate coverage.</p>
+<h2 id="9-what-exactly-triggers-default-rollback">9. What exactly triggers default rollback?</h2>
+<p>Two consecutive failing candidate checkouts followed by a passing stable control under the default automatic policy.</p>
+<h2 id="10-what-if-a-candidate-succeeds-between-failures">10. What if a candidate succeeds between failures?</h2>
+<p>The candidate failure streak resets. The engine then needs a new consecutive streak.</p>
+<h2 id="11-what-if-stable-and-candidate-both-fail">11. What if stable and candidate both fail?</h2>
+<p>With shared-failure escalation enabled the engine records an escalated incident. It lacks evidence that restoring V1 would recover the purchase.</p>
+<h2 id="12-what-if-rollback-fails-to-restore-checkout">12. What if rollback fails to restore checkout?</h2>
+<p>The recovery ledger stays incomplete or escalates. Routing weights alone cannot certify a working purchase.</p>
+<h2 id="13-how-is-recovery-verified">13. How is recovery verified?</h2>
+<p>The default policy requires three successive passing purchases routed to V1 after rollback.</p>
+<h2 id="14-can-a-healthy-candidate-progress">14. Can a healthy candidate progress?</h2>
+<p>Successful candidate samples, error-rate and latency gates control progression through 10, 25, 50 and 100 percent.</p>
+<h2 id="15-which-faults-can-a-judge-reproduce">15. Which faults can a judge reproduce?</h2>
+<p>Use payment_error for a failed settlement or order_mismatch for an incorrect order total. healthy supplies the comparison.</p>
+<h2 id="16-why-is-ai-used">16. Why is AI used?</h2>
+<p>To turn captured request, control and recovery evidence into a readable incident explanation and suggested investigation.</p>
+<h2 id="17-can-the-system-run-without-ai">17. Can the system run without AI?</h2>
+<p>Yes. Release decisions still run and a labelled rule-based fallback can explain the incident.</p>
+<h2 id="18-can-the-model-independently-deploy-or-roll-back">18. Can the model independently deploy or roll back?</h2>
+<p>No. Deterministic engine code owns those actions.</p>
+<h2 id="19-what-aws-services-were-verified-live">19. What AWS services were verified live?</h2>
+<p>None in this evaluation. Infrastructure templates and SDK paths exist; no account deployment receipt was supplied.</p>
+<h2 id="20-is-the-application-static">20. Is the application static?</h2>
+<p>The evaluation centre is static content. The protected application executes server-side purchases, checks, routing changes and incident queries.</p>
+<h2 id="21-why-include-independent-components">21. Why include independent components?</h2>
+<p>The UI, API and infrastructure can have separate delivery cycles. Frontend and backend have separate entry points and lockfiles.</p>
+<h2 id="22-how-does-firebase-integrate-with-aws">22. How does Firebase integrate with AWS?</h2>
+<p>A container can use the Firebase project’s public settings, validate Firebase ID tokens and look up workspace permissions while running on Fargate.</p>
+<h2 id="23-how-is-workspace-data-isolated">23. How is workspace data isolated?</h2>
+<p>Firestore member records authorize workspace requests, rules restrict document reads/writes, and the process selects an engine by workspace plus project.</p>
+<h2 id="24-how-is-this-different-from-grafana">24. How is this different from Grafana?</h2>
+<p>Grafana provides visualization and monitoring workflows. This implementation supplies the checkout contract, traffic policy and evidence-producing engine.</p>
+<h2 id="25-how-are-false-rollbacks-reduced">25. How are false rollbacks reduced?</h2>
+<p>A consecutive threshold and stable control reduce sensitivity to isolated failures. Intermittent dependencies and unrepresentative test data still require calibration.</p>
+<h2 id="26-can-one-workspace-protect-several-applications">26. Can one workspace protect several applications?</h2>
+<p>It can store multiple project configurations with separate engine keys. The built-in ShieldMart functions are the fully controlled reference target.</p>
+<h2 id="27-can-a-failed-purchase-be-retried-safely">27. Can a failed purchase be retried safely?</h2>
+<p>An idempotency key permits replay of a matching checkout. A different payload using the same key yields a conflict. Residency and expiry limit that guarantee.</p>
+<h2 id="28-what-does-the-markdown-report-contain">28. What does the Markdown report contain?</h2>
+<p>Incident metadata, failing request evidence, stable control, recovery ledger and the diagnosis when available.</p>
+<h2 id="29-where-is-the-data-stored">29. Where is the data stored?</h2>
+<p>Firestore holds workspace metadata. The in-memory engine holds active releases and orders. Optional DynamoDB persists selected evidence.</p>
+<h2 id="30-what-happens-after-restart">30. What happens after restart?</h2>
+<p>Process-local state and timers disappear. Configuration export/reconciliation and optional evidence persistence address only parts of recovery.</p>
+<h2 id="31-who-can-mutate-a-release">31. Who can mutate a release?</h2>
+<p>A verified workspace owner, admin or developer. Higher-risk operations can also require a narrower role, recent authentication or approval.</p>
+<h2 id="32-how-does-a-judge-reproduce-the-result-without-hosted-credentials">32. How does a judge reproduce the result without hosted credentials?</h2>
+<p>Run npm ci and npm test. The default suite runs core and HTTP checks with test-only identity fixtures. The public evidence page reports separate browser coverage.</p>
+<h2 id="33-what-is-the-business-model">33. What is the business model?</h2>
+<p>No pricing or customer contracts have been validated. A future pilot could evaluate per-protected-application pricing against engineering time and verified incident outcomes.</p>
+<h2 id="34-is-it-production-ready">34. Is it production-ready?</h2>
+<p>It is a competition prototype. A production decision requires independently validated traffic control, distributed state, security review and operational evidence.</p>
+<h2 id="35-how-might-it-scale">35. How might it scale?</h2>
+<p>Make decisions durable per release and assign a single worker or lease per tenant/project before adding more API replicas.</p>
+<h2 id="36-which-claims-remain-unverified">36. Which claims remain unverified?</h2>
+<p>Live cloud deployment, hosted OAuth, paid Gemini calls, production-scale performance and commercial impact remain outside the local evidence.</p>
+<h2 id="37-what-is-the-next-milestone">37. What is the next milestone?</h2>
+<p>Run one authorized external test application on two real targets, capture the load-balancer change and demonstrate business recovery from outside the control plane.</p>
+</article>
+<footer><a href="index.html">Judges’ guide</a> · <a href="test_results.html">Test evidence</a> · <a href="known_limitations.html">Known limitations</a></footer></main>
+<aside class="toc"><p>On this page</p><nav aria-label="Article contents"><a href="#1-why-protect-a-business-transaction">1. Why protect a business transaction?</a><a href="#2-what-is-the-original-contribution">2. What is the original contribution?</a><a href="#3-how-does-it-differ-from-codedeploy">3. How does it differ from CodeDeploy?</a><a href="#4-why-is-http-200-insufficient">4. Why is HTTP 200 insufficient?</a><a href="#5-what-is-a-synthetic-transaction">5. What is a synthetic transaction?</a><a href="#6-what-is-a-canary-deployment">6. What is a canary deployment?</a><a href="#7-why-start-at-10">7. Why start at 10%?</a><a href="#8-does-ten-requests-guarantee-one-candidate-purchase">8. Does ten requests guarantee one candidate purchase?</a><a href="#9-what-exactly-triggers-default-rollback">9. What exactly triggers default rollback?</a><a href="#10-what-if-a-candidate-succeeds-between-failures">10. What if a candidate succeeds between failures?</a><a href="#11-what-if-stable-and-candidate-both-fail">11. What if stable and candidate both fail?</a><a href="#12-what-if-rollback-fails-to-restore-checkout">12. What if rollback fails to restore checkout?</a><a href="#13-how-is-recovery-verified">13. How is recovery verified?</a><a href="#14-can-a-healthy-candidate-progress">14. Can a healthy candidate progress?</a><a href="#15-which-faults-can-a-judge-reproduce">15. Which faults can a judge reproduce?</a><a href="#16-why-is-ai-used">16. Why is AI used?</a><a href="#17-can-the-system-run-without-ai">17. Can the system run without AI?</a><a href="#18-can-the-model-independently-deploy-or-roll-back">18. Can the model independently deploy or roll back?</a><a href="#19-what-aws-services-were-verified-live">19. What AWS services were verified live?</a><a href="#20-is-the-application-static">20. Is the application static?</a><a href="#21-why-include-independent-components">21. Why include independent components?</a><a href="#22-how-does-firebase-integrate-with-aws">22. How does Firebase integrate with AWS?</a><a href="#23-how-is-workspace-data-isolated">23. How is workspace data isolated?</a><a href="#24-how-is-this-different-from-grafana">24. How is this different from Grafana?</a><a href="#25-how-are-false-rollbacks-reduced">25. How are false rollbacks reduced?</a><a href="#26-can-one-workspace-protect-several-applications">26. Can one workspace protect several applications?</a><a href="#27-can-a-failed-purchase-be-retried-safely">27. Can a failed purchase be retried safely?</a><a href="#28-what-does-the-markdown-report-contain">28. What does the Markdown report contain?</a><a href="#29-where-is-the-data-stored">29. Where is the data stored?</a><a href="#30-what-happens-after-restart">30. What happens after restart?</a><a href="#31-who-can-mutate-a-release">31. Who can mutate a release?</a><a href="#32-how-does-a-judge-reproduce-the-result-without-hosted-credentials">32. How does a judge reproduce the result without hosted credentials?</a><a href="#33-what-is-the-business-model">33. What is the business model?</a><a href="#34-is-it-production-ready">34. Is it production-ready?</a><a href="#35-how-might-it-scale">35. How might it scale?</a><a href="#36-which-claims-remain-unverified">36. Which claims remain unverified?</a><a href="#37-what-is-the-next-milestone">37. What is the next milestone?</a></nav></aside></div></body></html>

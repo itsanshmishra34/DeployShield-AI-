@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actual regression report · 3 December 2026 · DeployShield AI</title><link href="../fonts/fonts.css" rel="stylesheet"><link href="reader.css" rel="stylesheet">
+<script src="search-index.js" defer></script><script src="reader.js" defer></script></head><body>
+<a href="#article" class="skip">Skip to article</a>
+<header class="mast"><a class="brand" href="index.html">DeployShield <span>AI</span></a><span class="edition">Engineering documentation</span>
+<div class="search"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" autocomplete="off" placeholder="Search documentation" aria-controls="search-results">
+<div id="search-results" hidden aria-label="Search results"></div></div><a class="openapp" href="/">Open app ↗</a></header>
+<div class="frame"><aside class="sidebar"><button class="menubtn" aria-controls="doc-nav" aria-expanded="false">Browse documentation</button><nav id="doc-nav" aria-label="Documentation"><section><h2>Evaluation</h2><a href="index.html">Start here</a><a href="readme.html">Project overview</a><a href="competition_submission.html">Competition submission</a><a href="demo_guide.html">Live demo</a><a href="test_results.html" aria-current="page">Test evidence</a><a href="judges_faq.html">Judges’ FAQ</a></section><section><h2>Product</h2><a href="project_abstract.html">Project abstract</a><a href="problem_statement.html">Problem statement</a><a href="proposed_solution.html">Proposed solution</a><a href="innovation.html">Innovation</a><a href="business_impact.html">Business impact</a><a href="competitor_analysis.html">Platform comparison</a></section><section><h2>Engineering</h2><a href="architecture.html">Architecture</a><a href="tech_stack.html">Technology choices</a><a href="installation.html">Installation</a><a href="user_guide.html">User guide</a><a href="api_reference.html">API reference</a><a href="database_schema.html">Database schema</a><a href="aws_integration.html">AWS integration</a><a href="devops_pipeline.html">DevOps pipeline</a><a href="cost_estimation.html">Cost estimate</a></section><section><h2>Project record</h2><a href="security.html">Security</a><a href="privacy_policy.html">Privacy</a><a href="terms_and_conditions.html">Terms</a><a href="known_limitations.html">Known limitations</a><a href="future_scope.html">Roadmap</a><a href="changelog.html">Change record</a><a href="contributing.html">Contributing</a><a href="team.html">Team</a><a href="references.html">References</a></section><section><h2>Release candidate</h2><a href="acceptable_use_policy.html">Acceptable Use Policy</a><a href="release_checklist.html">Release Checklist</a><a href="deployment.html">Deployment</a><a href="environment_variables.html">Environment Variables</a><a href="final_verification.html">Final Verification</a></section></nav></aside>
+<main id="article" tabindex="-1"><div class="article-tools"><a href="source/TEST_RESULTS.md" download>Download Markdown</a><button class="print" type="button">Print</button></div><article><h1 id="actual-regression-report--3-december-2026">Actual regression report · 3 December 2026</h1>
+<p>Linux x86-64, Node 24.22.3, npm 11.19.1, Java 21, Firebase Auth and Firestore emulators, headless Chromium. All accounts were generated per run in demo-deployshield. No credentials or emulator email action links are included. This report supersedes the historical combined-project test claims.</p>
+<p>The source archive first passed its existing 19-test baseline. The revised backend test suite was executed after repairs. The exported verification report records the final count. The backend npm test suite includes isolated engine tests, static rule checks and HTTP fixtures. The separately executed browser harness uses the Firebase Web SDK, Admin token verifier, real Firestore rules, two origins and two separate browser contexts. The emulator supplies local identity and action links.</p>
+<h2 id="reproduce">Reproduce</h2>
+<p>Run npm ci, npm run lint and npm run build in each application. Run npm test in the backend. For the multi-repository browser regression follow qa/README.md in infrastructure. The standalone public smoke script in qa/ checks a production frontend preview. Use the commands in <a href="installation.html">Installation</a> and <a href="deployment.html">Deployment</a> for host-specific gates.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Check</th>
+<th>Status</th>
+<th>Actual evidence or limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01</td>
+<td>Clean npm installs</td>
+<td>PASS</td>
+<td>npm ci in each independent application root.</td>
+</tr>
+<tr class="even">
+<td>02</td>
+<td>Type checking</td>
+<td>PASS</td>
+<td>npm run lint in both roots. The configured lint command is TypeScript checking.</td>
+</tr>
+<tr class="odd">
+<td>03</td>
+<td>Frontend production build</td>
+<td>PASS</td>
+<td>npm run build emitted dist assets.</td>
+</tr>
+<tr class="even">
+<td>04</td>
+<td>Backend compilation/start</td>
+<td>PASS</td>
+<td>npm run build emitted dist/server.js; compiled service returned HTTP 200 for /health.</td>
+</tr>
+<tr class="odd">
+<td>05</td>
+<td>Module resolution</td>
+<td>PASS</td>
+<td>Typecheck, Vite build and compiled backend import all completed.</td>
+</tr>
+<tr class="even">
+<td>06</td>
+<td>Public landing/docs</td>
+<td>PASS</td>
+<td>Production browser smoke; local static hosting.</td>
+</tr>
+<tr class="odd">
+<td>07</td>
+<td>Protected deep links</td>
+<td>PASS</td>
+<td>Production browser checks each AppPageId; a fresh browser is redirected to sign-in.</td>
+</tr>
+<tr class="even">
+<td>08</td>
+<td>Anonymous API access</td>
+<td>PASS</td>
+<td>HTTP tests deny /api/state and /metrics. Monitoring uses authenticated polling; no SSE route is exposed.</td>
+</tr>
+<tr class="odd">
+<td>09</td>
+<td>Account registration and login</td>
+<td>PARTIAL</td>
+<td>Browser and Auth emulator: email/password registration and sign-in. Hosted Google provider not run.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Password reset and verification</td>
+<td>PASS (emulator)</td>
+<td>UI initiates each flow. Emulator-issued code is redeemed through its action API.</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Logout/back/refresh</td>
+<td>PASS (emulator)</td>
+<td>Playwright checks sign-out, history and refresh.</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Two-user tenant isolation</td>
+<td>PASS (emulator)</td>
+<td>Verified outsider denied API and Firestore read/write.</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Spoofed role header</td>
+<td>PASS</td>
+<td>Invited viewer receives HTTP 403 on deployment with an owner header.</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Invitation/member rules</td>
+<td>PASS (emulator)</td>
+<td>Browser reads recipient-scoped invitation and accepts; role checked again at the API.</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Workspace/project operations</td>
+<td>PARTIAL</td>
+<td>Workspace and initial project created via onboarding. Additional project create/update/delete exercised using UI service and actual emulator rules. All destructive workspace paths not exercised.</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Stable checkout and order</td>
+<td>PASS</td>
+<td>Engine tests assert stable health, checkout, correct total, verified order.</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Candidate green health and failed checkout</td>
+<td>PASS</td>
+<td>Full presentation + engine tests.</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Wrong amount and missing order</td>
+<td>PASS</td>
+<td>Candidate invariant tests, including success-status response with absent order.</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Weighted traffic</td>
+<td>PASS</td>
+<td>Router tests + matched experiment count returned candidate assignments.</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Automatic rollback</td>
+<td>PASS</td>
+<td>Two failed candidate checkouts with passing stable control change routing.</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Stable recovery</td>
+<td>PASS</td>
+<td>Three routed passing checkouts and recorded order IDs.</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Shared failure</td>
+<td>PASS</td>
+<td>Engine tests escalate the dual failure.</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Failed recovery</td>
+<td>PASS</td>
+<td>Recovery probe with simulated stable failure cannot close incident as recovered.</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Healthy promotion</td>
+<td>PASS</td>
+<td>Fifty routed candidate transactions per stage; test advances 10→25→50→100.</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>No evidence</td>
+<td>PASS</td>
+<td>Fifty pinned synthetic passes cannot promote a candidate.</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Idempotency and replay</td>
+<td>PASS</td>
+<td>Replayed matching checkout, conflicting payload, duplicate webhook delivery.</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Concurrent releases/monitor</td>
+<td>PASS (single process)</td>
+<td>Active release rejects replacement. Backend interval completes missing-order drill without a browser.</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Restart behavior</td>
+<td>PARTIAL</td>
+<td>Restart reconciliation simulation exercised. Durable, multi-process recovery not implemented.</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>AI fallback</td>
+<td>PARTIAL</td>
+<td>Absent-key fallback exercised including browser presentation. External timeout/malformed live response not tested.</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Integration status</td>
+<td>PARTIAL</td>
+<td>Local tests check unconfigured and measured states. Hosted providers not contacted.</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Webhook signatures</td>
+<td>PASS (local)</td>
+<td>HMAC, invalid signature, accepted bound delivery and duplicate denial exercised.</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Outbound restrictions</td>
+<td>PARTIAL</td>
+<td>Runtime restricts destinations and sizes. Controlled external TLS target and timeout not exercised end-to-end.</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Log redaction</td>
+<td>PASS (covered fields)</td>
+<td>Suite asserts redaction of sensitive metadata. Secret scan is separate.</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>Incident report/replay</td>
+<td>PARTIAL</td>
+<td>Authenticated HTTP tests download matching JSON/Markdown with recovery evidence. Reading a report uses GET. Interactive replay not exhaustively tested.</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Protected/unprotected experiment</td>
+<td>PASS</td>
+<td>100 routed checkouts per arm; experiment results and browser JSON/CSV downloads verified.</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>Mobile/keyboard/navigation</td>
+<td>PARTIAL</td>
+<td>Production public landing and keyboard focus exercised at mobile viewport. Full private accessibility audit pending.</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>Presentation</td>
+<td>PASS (emulator)</td>
+<td>Authenticated local UI completes actual backend drill and displays diagnosis and incident link.</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>Container build/health</td>
+<td>BLOCKED</td>
+<td>Docker engine unavailable. Compiled host process tested separately.</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Terraform validate/plan</td>
+<td>BLOCKED</td>
+<td>fmt -check and init -backend=false passed. Provider startup refused its local Unix socket. No account plan.</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Remote CI and live HTTPS</td>
+<td>BLOCKED</td>
+<td>No published repositories, configured approved hosts, real tenant credentials or remote CI run.</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<footer><a href="index.html">Judges’ guide</a> · <a href="test_results.html">Test evidence</a> · <a href="known_limitations.html">Known limitations</a></footer></main>
+<aside class="toc"><p>On this page</p><nav aria-label="Article contents"><a href="#reproduce">Reproduce</a></nav></aside></div></body></html>

@@ -1,6 +1,0 @@
-{
-  "name": "DeployShield AI — Ship Without Fear",
-  "description": "Release protection platform that detects broken customer transactions, automatically rolls back unsafe software releases, and verifies recovery.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

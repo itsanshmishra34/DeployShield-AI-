@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where DeployShield overlaps established tools · DeployShield AI</title><link href="../fonts/fonts.css" rel="stylesheet"><link href="reader.css" rel="stylesheet">
+<script src="search-index.js" defer></script><script src="reader.js" defer></script></head><body>
+<a href="#article" class="skip">Skip to article</a>
+<header class="mast"><a class="brand" href="index.html">DeployShield <span>AI</span></a><span class="edition">Engineering documentation</span>
+<div class="search"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" autocomplete="off" placeholder="Search documentation" aria-controls="search-results">
+<div id="search-results" hidden aria-label="Search results"></div></div><a class="openapp" href="/">Open app ↗</a></header>
+<div class="frame"><aside class="sidebar"><button class="menubtn" aria-controls="doc-nav" aria-expanded="false">Browse documentation</button><nav id="doc-nav" aria-label="Documentation"><section><h2>Evaluation</h2><a href="index.html">Start here</a><a href="readme.html">Project overview</a><a href="competition_submission.html">Competition submission</a><a href="demo_guide.html">Live demo</a><a href="test_results.html">Test evidence</a><a href="judges_faq.html">Judges’ FAQ</a></section><section><h2>Product</h2><a href="project_abstract.html">Project abstract</a><a href="problem_statement.html">Problem statement</a><a href="proposed_solution.html">Proposed solution</a><a href="innovation.html">Innovation</a><a href="business_impact.html">Business impact</a><a href="competitor_analysis.html" aria-current="page">Platform comparison</a></section><section><h2>Engineering</h2><a href="architecture.html">Architecture</a><a href="tech_stack.html">Technology choices</a><a href="installation.html">Installation</a><a href="user_guide.html">User guide</a><a href="api_reference.html">API reference</a><a href="database_schema.html">Database schema</a><a href="aws_integration.html">AWS integration</a><a href="devops_pipeline.html">DevOps pipeline</a><a href="cost_estimation.html">Cost estimate</a></section><section><h2>Project record</h2><a href="security.html">Security</a><a href="privacy_policy.html">Privacy</a><a href="terms_and_conditions.html">Terms</a><a href="known_limitations.html">Known limitations</a><a href="future_scope.html">Roadmap</a><a href="changelog.html">Change record</a><a href="contributing.html">Contributing</a><a href="team.html">Team</a><a href="references.html">References</a></section><section><h2>Release candidate</h2><a href="acceptable_use_policy.html">Acceptable Use Policy</a><a href="release_checklist.html">Release Checklist</a><a href="deployment.html">Deployment</a><a href="environment_variables.html">Environment Variables</a><a href="final_verification.html">Final Verification</a></section></nav></aside>
+<main id="article" tabindex="-1"><div class="article-tools"><a href="source/COMPETITOR_ANALYSIS.md" download>Download Markdown</a><button class="print" type="button">Print</button></div><article><h1 id="where-deployshield-overlaps-established-tools">Where DeployShield overlaps established tools</h1>
+<p>The comparison evaluates the specific checkout demonstration. Product tiers, configured integrations and operational responsibility affect any purchasing decision. A platform’s general ability to host custom checks does not establish coverage of a particular merchant journey.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Platform</th>
+<th>Documented capability</th>
+<th>Overlap and fit for an evaluator</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AWS CodeDeploy</td>
+<td>Shifts ECS traffic between target groups during blue/green deployments.</td>
+<td>A strong fit for real AWS traffic changes. The prototype bundles the checkout and evidence sequence and uses an internal router. <a href="https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-groups-create-load-balancer-for-ecs.html">AWS</a></td>
+</tr>
+<tr class="even">
+<td>Amazon CloudWatch</td>
+<td>Synthetics canaries run scripted journeys and collect outcomes.</td>
+<td>Suitable for externally observable checks; connecting failures to a release policy requires a deployment integration. <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html">AWS</a></td>
+</tr>
+<tr class="odd">
+<td>ECS deployment circuit breaker</td>
+<td>Detects failure to reach a steady state and can roll back a failed deployment.</td>
+<td>Complements the business invariants demonstrated in ShieldMart. <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html">AWS</a></td>
+</tr>
+<tr class="even">
+<td>GitHub Actions</td>
+<td>Coordinates event-driven workflows, reusable actions and jobs.</td>
+<td>Can implement a team’s own gates. This project uses it for CI and container delivery. <a href="https://docs.github.com/en/actions/get-started/understand-github-actions">GitHub</a></td>
+</tr>
+<tr class="odd">
+<td>Harness</td>
+<td>Continuous Verification evaluates a deployment against configured signals.</td>
+<td>Broader deployment verification; DeployShield’s small reference loop is easier to inspect end to end for this single use case. <a href="https://developer.harness.io/docs/continuous-delivery/verify/verify-deployments-with-the-verify-step/">Harness</a></td>
+</tr>
+<tr class="even">
+<td>Datadog</td>
+<td>Browser tests simulate and monitor user journeys.</td>
+<td>A fit for testing real user interfaces from monitoring locations. The included default transactions execute inside the backend. <a href="https://docs.datadoghq.com/synthetics/browser_tests/">Datadog</a></td>
+</tr>
+<tr class="odd">
+<td>Grafana</td>
+<td>Grafana Cloud Synthetic Monitoring runs checks and surfaces results alongside telemetry.</td>
+<td>Useful for observing systems across services. Here the optional dashboard consumes the app’s own exported metrics. <a href="https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/">Grafana</a></td>
+</tr>
+<tr class="even">
+<td>Argo Rollouts</td>
+<td>Kubernetes rollouts can use analysis results to progress or abort.</td>
+<td>A natural fit for Kubernetes workloads. This demo runs in one Node process with an AWS hosting template. <a href="https://argo-rollouts.readthedocs.io/en/stable/features/analysis/">Argo</a></td>
+</tr>
+<tr class="odd">
+<td>Vercel</td>
+<td>Instant Rollback reassigns production to a previous deployment.</td>
+<td>Fits projects hosted on that platform. DeployShield’s deliverable is an inspectable policy plus checkout evidence. <a href="https://vercel.com/docs/instant-rollback">Vercel</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>For a team selecting a production deployment tool, integration with its actual traffic controller and ownership of its journey tests matter more than the prototype’s UI. The narrower value here is demonstrating the complete decision and its supporting records without assembling several services first.</p>
+</article>
+<footer><a href="index.html">Judges’ guide</a> · <a href="test_results.html">Test evidence</a> · <a href="known_limitations.html">Known limitations</a></footer></main>
+<aside class="toc"><p>On this page</p><nav aria-label="Article contents"></nav></aside></div></body></html>

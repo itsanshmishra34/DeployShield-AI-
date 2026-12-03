@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS integration and verification boundary · DeployShield AI</title><link href="../fonts/fonts.css" rel="stylesheet"><link href="reader.css" rel="stylesheet">
+<script src="search-index.js" defer></script><script src="reader.js" defer></script></head><body>
+<a href="#article" class="skip">Skip to article</a>
+<header class="mast"><a class="brand" href="index.html">DeployShield <span>AI</span></a><span class="edition">Engineering documentation</span>
+<div class="search"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" autocomplete="off" placeholder="Search documentation" aria-controls="search-results">
+<div id="search-results" hidden aria-label="Search results"></div></div><a class="openapp" href="/">Open app ↗</a></header>
+<div class="frame"><aside class="sidebar"><button class="menubtn" aria-controls="doc-nav" aria-expanded="false">Browse documentation</button><nav id="doc-nav" aria-label="Documentation"><section><h2>Evaluation</h2><a href="index.html">Start here</a><a href="readme.html">Project overview</a><a href="competition_submission.html">Competition submission</a><a href="demo_guide.html">Live demo</a><a href="test_results.html">Test evidence</a><a href="judges_faq.html">Judges’ FAQ</a></section><section><h2>Product</h2><a href="project_abstract.html">Project abstract</a><a href="problem_statement.html">Problem statement</a><a href="proposed_solution.html">Proposed solution</a><a href="innovation.html">Innovation</a><a href="business_impact.html">Business impact</a><a href="competitor_analysis.html">Platform comparison</a></section><section><h2>Engineering</h2><a href="architecture.html">Architecture</a><a href="tech_stack.html">Technology choices</a><a href="installation.html">Installation</a><a href="user_guide.html">User guide</a><a href="api_reference.html">API reference</a><a href="database_schema.html">Database schema</a><a href="aws_integration.html" aria-current="page">AWS integration</a><a href="devops_pipeline.html">DevOps pipeline</a><a href="cost_estimation.html">Cost estimate</a></section><section><h2>Project record</h2><a href="security.html">Security</a><a href="privacy_policy.html">Privacy</a><a href="terms_and_conditions.html">Terms</a><a href="known_limitations.html">Known limitations</a><a href="future_scope.html">Roadmap</a><a href="changelog.html">Change record</a><a href="contributing.html">Contributing</a><a href="team.html">Team</a><a href="references.html">References</a></section><section><h2>Release candidate</h2><a href="acceptable_use_policy.html">Acceptable Use Policy</a><a href="release_checklist.html">Release Checklist</a><a href="deployment.html">Deployment</a><a href="environment_variables.html">Environment Variables</a><a href="final_verification.html">Final Verification</a></section></nav></aside>
+<main id="article" tabindex="-1"><div class="article-tools"><a href="source/AWS_INTEGRATION.md" download>Download Markdown</a><button class="print" type="button">Print</button></div><article><h1 id="aws-integration-and-verification-boundary">AWS integration and verification boundary</h1>
+<p><strong>Deployment status:</strong> configuration and application adapters were inspected locally. No AWS account resources were created or verified in this evaluation.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>Role and configuration</th>
+<th>What this package supplies</th>
+<th>Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Amazon ECS</td>
+<td>Runs the app as a service with a task definition, health checks and a rolling-deployment circuit breaker.</td>
+<td><code>infra/terraform/ecs.tf</code>, post-build Actions deployment.</td>
+<td>ECS task health and the internal business canary are separate decisions.</td>
+</tr>
+<tr class="even">
+<td>AWS Fargate</td>
+<td>Supplies task compute, configured as 0.5 vCPU and 1 GiB per task.</td>
+<td>Private-subnet task configuration and container port 3000.</td>
+<td>Keep one task for a consistent in-memory demonstration.</td>
+</tr>
+<tr class="odd">
+<td>Amazon ECR</td>
+<td>Stores the app image used by the service.</td>
+<td>Repository, lifecycle policy and CI image push.</td>
+<td>Requires an initial image and permission to push.</td>
+</tr>
+<tr class="even">
+<td>Application Load Balancer</td>
+<td>Exposes the service and probes <code>/healthz</code>.</td>
+<td>Listener, service target group and optional TLS certificate variable.</td>
+<td>The resource explorer stages business traffic weights locally. It does not call the ALB API to shift external traffic.</td>
+</tr>
+<tr class="odd">
+<td>Amazon VPC</td>
+<td>Connects public entry and private tasks with outbound access.</td>
+<td>Subnets, routes, NAT gateway and security groups.</td>
+<td>NAT, data transfer and public IPv4 can incur charges.</td>
+</tr>
+<tr class="even">
+<td>AWS IAM</td>
+<td>Separates CI deployment, ECS image pull/logging and task runtime permissions.</td>
+<td>OIDC trust and task roles.</td>
+<td>Match the GitHub Environment name and restrict its permitted deployment branches.</td>
+</tr>
+<tr class="odd">
+<td>Amazon CloudWatch</td>
+<td>Receives task output through the awslogs driver.</td>
+<td>Log group, filter for rollback events and dashboard template.</td>
+<td>Dashboard JSON needs operator import. Verify delivery in the target region.</td>
+</tr>
+<tr class="even">
+<td>Amazon DynamoDB</td>
+<td>Optional retention of selected evidence records.</td>
+<td>On-demand table, SDK, <code>PERSISTENCE_BACKEND</code> and table settings.</td>
+<td>Live IAM, restoration and tenant-aware persistence require validation.</td>
+</tr>
+<tr class="odd">
+<td>Amazon SNS</td>
+<td>A possible alert-delivery destination.</td>
+<td>Status/configuration references only.</td>
+<td>No verified publish or subscription path.</td>
+</tr>
+<tr class="even">
+<td>AWS Budgets</td>
+<td>Operator-managed spending alerts.</td>
+<td>Cost worksheet and setup guidance.</td>
+<td>Configure thresholds and recipients in the owner account.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="provisioning-sequence">Provisioning sequence</h2>
+<ol type="1">
+<li>Choose the AWS account, region, GitHub Environment and branch protections. Create the Firebase web app separately. Enter variables in a private copy of <code>infra/terraform/terraform.tfvars.example</code>. Set the desired task count to one for this prototype.</li>
+<li>Inspect <code>terraform init</code> and <code>terraform plan</code> in <code>infra/terraform</code>. For a first deploy, the ECR repository must exist before the image can be pushed. An operator can bootstrap with <code>terraform apply -target=aws_ecr_repository.app</code>, push the chosen tag, then review and apply the full plan.</li>
+<li>Build the root Docker image and push it to the ECR URL in the Terraform output. Set <code>container_image_tag</code> to that immutable tag. Configure optional TLS, Gemini secret ARN and public Firebase settings.</li>
+<li>Obtain the cluster, service and deployment-role outputs. Set the corresponding GitHub Environment variables as described in <a href="devops_pipeline.html">DevOps pipeline</a>. Run post-deployment health checks and the signed-in purchase drill before recording a deployment as verified.</li>
+<li>Stop demo resources using the cleanup procedure in <a href="cost_estimation.html">Cost estimation</a>. Review the plan before modifying a shared account.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html">Amazon ECS on Fargate</a> · <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html">ECS deployment circuit breaker</a> · <a href="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html">AWS Budgets</a></p>
+</article>
+<footer><a href="index.html">Judges’ guide</a> · <a href="test_results.html">Test evidence</a> · <a href="known_limitations.html">Known limitations</a></footer></main>
+<aside class="toc"><p>On this page</p><nav aria-label="Article contents"><a href="#provisioning-sequence">Provisioning sequence</a></nav></aside></div></body></html>

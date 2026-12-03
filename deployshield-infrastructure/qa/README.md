@@ -1,0 +1,1 @@
+Run public_smoke.py against a frontend production preview on port 4173 without provider configuration. Set CHROMIUM_PATH for a custom Chromium binary. See SETUP.md for the authenticated local walkthrough.

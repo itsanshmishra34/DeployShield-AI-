@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demonstration · From a green probe to a verified recovery · DeployShield AI</title><link href="../fonts/fonts.css" rel="stylesheet"><link href="reader.css" rel="stylesheet">
+<script src="search-index.js" defer></script><script src="reader.js" defer></script></head><body>
+<a href="#article" class="skip">Skip to article</a>
+<header class="mast"><a class="brand" href="index.html">DeployShield <span>AI</span></a><span class="edition">Engineering documentation</span>
+<div class="search"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" autocomplete="off" placeholder="Search documentation" aria-controls="search-results">
+<div id="search-results" hidden aria-label="Search results"></div></div><a class="openapp" href="/">Open app ↗</a></header>
+<div class="frame"><aside class="sidebar"><button class="menubtn" aria-controls="doc-nav" aria-expanded="false">Browse documentation</button><nav id="doc-nav" aria-label="Documentation"><section><h2>Evaluation</h2><a href="index.html">Start here</a><a href="readme.html">Project overview</a><a href="competition_submission.html">Competition submission</a><a href="demo_guide.html" aria-current="page">Live demo</a><a href="test_results.html">Test evidence</a><a href="judges_faq.html">Judges’ FAQ</a></section><section><h2>Product</h2><a href="project_abstract.html">Project abstract</a><a href="problem_statement.html">Problem statement</a><a href="proposed_solution.html">Proposed solution</a><a href="innovation.html">Innovation</a><a href="business_impact.html">Business impact</a><a href="competitor_analysis.html">Platform comparison</a></section><section><h2>Engineering</h2><a href="architecture.html">Architecture</a><a href="tech_stack.html">Technology choices</a><a href="installation.html">Installation</a><a href="user_guide.html">User guide</a><a href="api_reference.html">API reference</a><a href="database_schema.html">Database schema</a><a href="aws_integration.html">AWS integration</a><a href="devops_pipeline.html">DevOps pipeline</a><a href="cost_estimation.html">Cost estimate</a></section><section><h2>Project record</h2><a href="security.html">Security</a><a href="privacy_policy.html">Privacy</a><a href="terms_and_conditions.html">Terms</a><a href="known_limitations.html">Known limitations</a><a href="future_scope.html">Roadmap</a><a href="changelog.html">Change record</a><a href="contributing.html">Contributing</a><a href="team.html">Team</a><a href="references.html">References</a></section><section><h2>Release candidate</h2><a href="acceptable_use_policy.html">Acceptable Use Policy</a><a href="release_checklist.html">Release Checklist</a><a href="deployment.html">Deployment</a><a href="environment_variables.html">Environment Variables</a><a href="final_verification.html">Final Verification</a></section></nav></aside>
+<main id="article" tabindex="-1"><div class="article-tools"><a href="source/DEMO_GUIDE.md" download>Download Markdown</a><button class="print" type="button">Print</button></div><article><h1 id="live-demonstration--from-a-green-probe-to-a-verified-recovery">Live demonstration · From a green probe to a verified recovery</h1>
+<p>Use a dedicated staging project and synthetic shopper information. <strong>Start Live Demo</strong> resets the selected project’s in-process engine. Start with a verified account that can edit releases. Account setup time varies.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Operator action</th>
+<th>Expected result and judge observation</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Sign in or register and verify your email.</td>
+<td>The console opens for a verified workspace member.</td>
+<td>Establishes the identity controlling the drill.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Open the protection console.</td>
+<td>Workspace and project selectors identify the scope.</td>
+<td>Prevents running the drill in another project.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Select the isolated ShieldMart project.</td>
+<td>The project displays its V1/V2 labels.</td>
+<td>Uses the sample commerce implementations.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Open Presentation Mode and start the live demo.</td>
+<td>The initial stage records stable health.</td>
+<td>Establishes a repeatable starting point.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Inspect the baseline checkout.</td>
+<td>V1 creates a verified order and records its ID.</td>
+<td>Proves the baseline can sell a product.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Follow deployment of V2 with the payment fault.</td>
+<td>V2 runs the deliberately faulty checkout.</td>
+<td>Isolates a known regression.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Inspect traffic after deploying.</td>
+<td>Stable 90%, candidate 10% with the default policy.</td>
+<td>Bounds initial exposure within the router.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Compare V1 and V2 health probes.</td>
+<td>Both return a passing 200 health metric.</td>
+<td>Demonstrates the blind spot in liveness.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Observe candidate purchase attempts.</td>
+<td>Separate, pinned V2 request IDs appear.</td>
+<td>Makes the failing path repeatable.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Expand the failed requests.</td>
+<td>The payment fault produces a failed business outcome; an alternative drill uses an incorrect order total.</td>
+<td>Tests the purchase contract.</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Follow the automatic rollback.</td>
+<td>The second consecutive failure triggers a successful V1 control and a routing change.</td>
+<td>Tests the release-specific decision.</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Inspect the traffic weights.</td>
+<td>Stable is 100%, candidate is 0%.</td>
+<td>Establishes where new automatic traffic goes.</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Check the recovery ledger.</td>
+<td>Three passing routed V1 purchases have distinct evidence.</td>
+<td>Establishes recovery after the routing change.</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Open the incident.</td>
+<td>It retains failed request IDs, control, recovery checks and timestamps.</td>
+<td>Auditors can follow the sequence.</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Read diagnosis source and download the report.</td>
+<td>Gemini or the labelled deterministic fallback is visible. Markdown and JSON downloads are available in Incident Center.</td>
+<td>Separates explanation from the policy decision.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="when-the-demonstration-stops">When the demonstration stops</h2>
+<p>A setup message at sign-in means the web project is missing settings. A Firestore permission message warrants checking the selected database, verified identity and published rules. A 403 on a release action warrants checking membership, role and any approval requirement. A model outage leaves the local diagnosis available. If external identity is unavailable during evaluation, <code>npm test</code> exercises the deterministic drill offline after installation. Use <a href="test_results.html">Test results</a> to distinguish that evidence from a browser demonstration.</p>
+</article>
+<footer><a href="index.html">Judges’ guide</a> · <a href="test_results.html">Test evidence</a> · <a href="known_limitations.html">Known limitations</a></footer></main>
+<aside class="toc"><p>On this page</p><nav aria-label="Article contents"><a href="#when-the-demonstration-stops">When the demonstration stops</a></nav></aside></div></body></html>

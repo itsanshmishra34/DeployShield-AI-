@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release decisions from verified checkout evidence · DeployShield AI</title><link href="../fonts/fonts.css" rel="stylesheet"><link href="reader.css" rel="stylesheet">
+<script src="search-index.js" defer></script><script src="reader.js" defer></script></head><body>
+<a href="#article" class="skip">Skip to article</a>
+<header class="mast"><a class="brand" href="index.html">DeployShield <span>AI</span></a><span class="edition">Engineering documentation</span>
+<div class="search"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" autocomplete="off" placeholder="Search documentation" aria-controls="search-results">
+<div id="search-results" hidden aria-label="Search results"></div></div><a class="openapp" href="/">Open app ↗</a></header>
+<div class="frame"><aside class="sidebar"><button class="menubtn" aria-controls="doc-nav" aria-expanded="false">Browse documentation</button><nav id="doc-nav" aria-label="Documentation"><section><h2>Evaluation</h2><a href="index.html">Start here</a><a href="readme.html">Project overview</a><a href="competition_submission.html">Competition submission</a><a href="demo_guide.html">Live demo</a><a href="test_results.html">Test evidence</a><a href="judges_faq.html">Judges’ FAQ</a></section><section><h2>Product</h2><a href="project_abstract.html">Project abstract</a><a href="problem_statement.html">Problem statement</a><a href="proposed_solution.html" aria-current="page">Proposed solution</a><a href="innovation.html">Innovation</a><a href="business_impact.html">Business impact</a><a href="competitor_analysis.html">Platform comparison</a></section><section><h2>Engineering</h2><a href="architecture.html">Architecture</a><a href="tech_stack.html">Technology choices</a><a href="installation.html">Installation</a><a href="user_guide.html">User guide</a><a href="api_reference.html">API reference</a><a href="database_schema.html">Database schema</a><a href="aws_integration.html">AWS integration</a><a href="devops_pipeline.html">DevOps pipeline</a><a href="cost_estimation.html">Cost estimate</a></section><section><h2>Project record</h2><a href="security.html">Security</a><a href="privacy_policy.html">Privacy</a><a href="terms_and_conditions.html">Terms</a><a href="known_limitations.html">Known limitations</a><a href="future_scope.html">Roadmap</a><a href="changelog.html">Change record</a><a href="contributing.html">Contributing</a><a href="team.html">Team</a><a href="references.html">References</a></section><section><h2>Release candidate</h2><a href="acceptable_use_policy.html">Acceptable Use Policy</a><a href="release_checklist.html">Release Checklist</a><a href="deployment.html">Deployment</a><a href="environment_variables.html">Environment Variables</a><a href="final_verification.html">Final Verification</a></section></nav></aside>
+<main id="article" tabindex="-1"><div class="article-tools"><a href="source/PROPOSED_SOLUTION.md" download>Download Markdown</a><button class="print" type="button">Print</button></div><article><h1 id="release-decisions-from-verified-checkout-evidence">Release decisions from verified checkout evidence</h1>
+<h2 id="from-a-version-pair-to-an-incident">From a version pair to an incident</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Implemented action</th>
+<th>Decision evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Select</td>
+<td>A project stores version labels and environment. The built-in engine already implements V1 and V2.</td>
+<td>Version labels alone do not deploy an external binary.</td>
+</tr>
+<tr class="even">
+<td>2. Baseline</td>
+<td>Execute V1 checkout, calculate expected line totals and verify the recorded order.</td>
+<td>A successful purchase supplies a control against which to interpret failures.</td>
+</tr>
+<tr class="odd">
+<td>3. Canary</td>
+<td>Deploy V2 in the isolated engine.</td>
+<td>The initial policy allocates 10% to V2.</td>
+</tr>
+<tr class="even">
+<td>4. Route</td>
+<td>Automatic checkout selects a version by traffic weight. Pinned synthetic probes can deliberately exercise V2.</td>
+<td>Sampling can vary in a short run. Pinned probes provide repeatable evidence.</td>
+</tr>
+<tr class="odd">
+<td>5. Measure</td>
+<td>Record version, endpoint, HTTP outcome, latency and order verification.</td>
+<td>Request IDs link results to incidents.</td>
+</tr>
+<tr class="even">
+<td>6. Evaluate</td>
+<td>Track consecutive failures and promotion gates.</td>
+<td>A successful intervening candidate checkout resets its failure streak.</td>
+</tr>
+<tr class="odd">
+<td>7. Control</td>
+<td>Verify V1 after the threshold is reached.</td>
+<td>A shared dependency failure leads to escalation under the default policy.</td>
+</tr>
+<tr class="even">
+<td>8. Restore</td>
+<td>Apply the internal router’s 100/0 stable split.</td>
+<td>The rollback history records the change.</td>
+</tr>
+<tr class="odd">
+<td>9. Verify</td>
+<td>Route recovery transactions through the new split.</td>
+<td>Three consecutive passing V1 checkouts complete default recovery.</td>
+</tr>
+<tr class="even">
+<td>10. Preserve</td>
+<td>Retain incident evidence, control and recovery records and export the report.</td>
+<td>Durable here means retained with the incident while its backing store is available.</td>
+</tr>
+<tr class="odd">
+<td>11. Explain</td>
+<td>Run a requested diagnosis with Gemini or a labelled fallback.</td>
+<td>Diagnosis source, fallback notice and evidence can be reviewed separately.</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="diagrams/6b5e50310c5efd3e.svg" alt="Architecture diagram. The adjacent text explains the relationships." /></p>
+</article>
+<footer><a href="index.html">Judges’ guide</a> · <a href="test_results.html">Test evidence</a> · <a href="known_limitations.html">Known limitations</a></footer></main>
+<aside class="toc"><p>On this page</p><nav aria-label="Article contents"><a href="#from-a-version-pair-to-an-incident">From a version pair to an incident</a></nav></aside></div></body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start here · Judges’ evaluation guide · DeployShield AI</title><link href="../fonts/fonts.css" rel="stylesheet"><link href="reader.css" rel="stylesheet">
+<script src="search-index.js" defer></script><script src="reader.js" defer></script></head><body>
+<a href="#article" class="skip">Skip to article</a>
+<header class="mast"><a class="brand" href="index.html">DeployShield <span>AI</span></a><span class="edition">Engineering documentation</span>
+<div class="search"><label for="doc-search">Search documentation</label><input id="doc-search" type="search" autocomplete="off" placeholder="Search documentation" aria-controls="search-results">
+<div id="search-results" hidden aria-label="Search results"></div></div><a class="openapp" href="/">Open app ↗</a></header>
+<div class="frame"><aside class="sidebar"><button class="menubtn" aria-controls="doc-nav" aria-expanded="false">Browse documentation</button><nav id="doc-nav" aria-label="Documentation"><section><h2>Evaluation</h2><a href="index.html" aria-current="page">Start here</a><a href="readme.html">Project overview</a><a href="competition_submission.html">Competition submission</a><a href="demo_guide.html">Live demo</a><a href="test_results.html">Test evidence</a><a href="judges_faq.html">Judges’ FAQ</a></section><section><h2>Product</h2><a href="project_abstract.html">Project abstract</a><a href="problem_statement.html">Problem statement</a><a href="proposed_solution.html">Proposed solution</a><a href="innovation.html">Innovation</a><a href="business_impact.html">Business impact</a><a href="competitor_analysis.html">Platform comparison</a></section><section><h2>Engineering</h2><a href="architecture.html">Architecture</a><a href="tech_stack.html">Technology choices</a><a href="installation.html">Installation</a><a href="user_guide.html">User guide</a><a href="api_reference.html">API reference</a><a href="database_schema.html">Database schema</a><a href="aws_integration.html">AWS integration</a><a href="devops_pipeline.html">DevOps pipeline</a><a href="cost_estimation.html">Cost estimate</a></section><section><h2>Project record</h2><a href="security.html">Security</a><a href="privacy_policy.html">Privacy</a><a href="terms_and_conditions.html">Terms</a><a href="known_limitations.html">Known limitations</a><a href="future_scope.html">Roadmap</a><a href="changelog.html">Change record</a><a href="contributing.html">Contributing</a><a href="team.html">Team</a><a href="references.html">References</a></section><section><h2>Release candidate</h2><a href="acceptable_use_policy.html">Acceptable Use Policy</a><a href="release_checklist.html">Release Checklist</a><a href="deployment.html">Deployment</a><a href="environment_variables.html">Environment Variables</a><a href="final_verification.html">Final Verification</a></section></nav></aside>
+<main id="article" tabindex="-1"><div class="article-tools"><a href="source/START_HERE.md" download>Download Markdown</a><button class="print" type="button">Print</button></div><article><h1 id="start-here--judges-evaluation-guide">Start here · Judges’ evaluation guide</h1>
+<p><strong>Business transaction protection.</strong> DeployShield runs a checkout against a new software version, checks the resulting order and uses that evidence to decide whether the release should continue.</p>
+<h2 id="the-thirty-second-pitch">The thirty-second pitch</h2>
+<p>A store can return HTTP 200 from its health endpoint while its payment flow rejects every order. DeployShield puts a small share of its built-in ShieldMart traffic on a candidate, runs the customer journey and records each result. Two consecutive candidate failures trigger a checkout on the stable version under the default policy. If that control succeeds, the router returns traffic to stable. The incident closes as recovered only after three more verified checkouts. The optional AI explanation comes after the traffic decision.</p>
+<h2 id="a-three-minute-evaluation">A three-minute evaluation</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Action</th>
+<th>Evidence to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0:00–0:40</td>
+<td>In an isolated, initialized ShieldMart workspace, open <strong>Presentation Mode</strong> and choose <strong>Start Live Demo</strong>. The drill resets the selected engine.</td>
+<td>The first stage establishes a passing stable checkout and a verified order.</td>
+</tr>
+<tr class="even">
+<td>0:40–1:30</td>
+<td>Follow the candidate into its canary stage.</td>
+<td>V2 health returns 200. The V2 checkout ledger records the failures and a separate V1 control request.</td>
+</tr>
+<tr class="odd">
+<td>1:30–2:20</td>
+<td>Inspect the traffic split and recovery ledger.</td>
+<td>V1 reaches 100%, V2 reaches 0%. Read the individual recovery request IDs and timestamps.</td>
+</tr>
+<tr class="even">
+<td>2:20–3:00</td>
+<td>Open the incident or download its report.</td>
+<td>Compare the stored evidence with the diagnosis source. The fallback label identifies a local explanation.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Account registration, email delivery, project setup and dependency installation sit outside this walkthrough. Without a configured Firebase project, the public manual and automated tests are available immediately.</p>
+<h2 id="run-it">Run it</h2>
+<p>Install and run the frontend and backend independently using <a href="installation.html">Installation</a>. Open the frontend on port 5173, visit /evaluate or /docs/, then sign in to the isolated workspace for Presentation Mode. The public reading package contains no credentials. The downloadable version is a release candidate. No hosted demo has been verified.</p>
+<h2 id="follow-the-evidence">Follow the evidence</h2>
+<p><a href="demo_guide.html">Live demonstration</a> · <a href="architecture.html">Architecture</a> · <a href="innovation.html">Innovation</a> · <a href="test_results.html">Test results</a> · <a href="known_limitations.html">Known limitations</a> · <a href="competition_submission.html">Competition submission</a>. The <a href="readme.html">README</a> indexes the full evaluation package.</p>
+</article>
+<footer><a href="index.html">Judges’ guide</a> · <a href="test_results.html">Test evidence</a> · <a href="known_limitations.html">Known limitations</a></footer></main>
+<aside class="toc"><p>On this page</p><nav aria-label="Article contents"><a href="#the-thirty-second-pitch">The thirty-second pitch</a><a href="#a-three-minute-evaluation">A three-minute evaluation</a><a href="#run-it">Run it</a><a href="#follow-the-evidence">Follow the evidence</a></nav></aside></div></body></html>
