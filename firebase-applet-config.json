@@ -1,0 +1,9 @@
+{
+  "projectId": "demo-deployshield-ai",
+  "firestoreDatabaseId": "(default)",
+  "apiKey": "AIzaSyDummyKeyForDevelopmentAndPreviewOnly",
+  "authDomain": "demo-deployshield-ai.firebaseapp.com",
+  "storageBucket": "demo-deployshield-ai.appspot.com",
+  "messagingSenderId": "123456789012",
+  "appId": "1:123456789012:web:abcdef1234567890"
+}

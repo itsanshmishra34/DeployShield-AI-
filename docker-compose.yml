@@ -1,0 +1,56 @@
+services:
+  deployshield:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: deployshield-ai
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      LOG_FORMAT: json
+      SERVICE_NAME: deployshield-ai
+      PERSISTENCE_BACKEND: ${PERSISTENCE_BACKEND:-in_memory}
+      # Optional server-side Gemini API key (leave empty to use labelled rule-based fallback)
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # Optional AWS DynamoDB settings (never required to run locally)
+      AWS_REGION: ${AWS_REGION:-}
+      DYNAMODB_TABLE_NAME: ${DYNAMODB_TABLE_NAME:-}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: deployshield-prometheus
+    profiles: ["monitoring"]
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deploy/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      deployshield:
+        condition: service_healthy
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: deployshield-grafana
+    profiles: ["monitoring"]
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me-locally}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./deploy/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped

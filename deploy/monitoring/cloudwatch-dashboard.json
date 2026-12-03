@@ -1,0 +1,49 @@
+{
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "ECS Fargate CPU & Memory Utilization",
+        "region": "us-east-1",
+        "metrics": [
+          ["AWS/ECS", "CPUUtilization", "ClusterName", "deployshield-cluster", "ServiceName", "deployshield-service"],
+          [".", "MemoryUtilization", ".", ".", ".", "."]
+        ],
+        "stat": "Average",
+        "period": 60
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "DeployShield Automatic Rollbacks (Structured Log Metric)",
+        "region": "us-east-1",
+        "metrics": [
+          ["DeployShield/ReleaseProtection", "AutoRollbackCount"]
+        ],
+        "stat": "Sum",
+        "period": 60
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 6,
+      "width": 24,
+      "height": 6,
+      "properties": {
+        "title": "CloudWatch Logs Insights — Rollbacks & Recovery Verifications",
+        "region": "us-east-1",
+        "query": "SOURCE '/ecs/deployshield-ai' | fields @timestamp, level, event, message, stablePercent, candidatePercent | filter event in ['auto_rollback', 'manual_rollback', 'recovery_verified', 'candidate_deployed'] | sort @timestamp desc | limit 50"
+      }
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Owner-isolated user profile document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "fullName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "roleTitle": { "type": "string" },
+        "onboardingCompleted": { "type": "boolean" },
+        "onboardingStep": { "type": "number" },
+        "themePreference": { "type": "string", "enum": ["light", "dark", "system"] },
+        "activeWorkspaceId": { "type": "string" },
+        "notifyDeployments": { "type": "boolean" },
+        "notifyRollbacks": { "type": "boolean" },
+        "notifyIncidents": { "type": "boolean" },
+        "notifyInvitations": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "onboardingCompleted",
+        "onboardingStep",
+        "themePreference",
+        "notifyDeployments",
+        "notifyRollbacks",
+        "notifyIncidents",
+        "notifyInvitations",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Owner-only PII record containing email and session metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "lastLoginAt": { "type": "string" },
+        "sessionDevice": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "lastLoginAt", "sessionDevice", "createdAt", "updatedAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Isolated tenant workspace for projects, releases, incidents, and audit trails.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "type": { "type": "string", "enum": ["personal", "team"] },
+        "ownerId": { "type": "string" },
+        "description": { "type": "string" },
+        "defaultEnvironment": { "type": "string", "enum": ["development", "staging", "production"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "slug", "type", "ownerId", "defaultEnvironment", "createdAt", "updatedAt"]
+    },
+    "WorkspaceMember": {
+      "title": "WorkspaceMember",
+      "description": "RBAC membership entry inside a workspace.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "workspaceId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "admin", "developer", "security_auditor", "viewer"] },
+        "invitedBy": { "type": "string" },
+        "invitationId": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "workspaceId", "displayName", "email", "role", "invitedBy", "createdAt", "updatedAt"]
+    },
+    "WorkspaceMembershipIndex": {
+      "title": "WorkspaceMembershipIndex",
+      "description": "Top-level index allowing a user to query their workspaces.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "workspaceId": { "type": "string" },
+        "workspaceName": { "type": "string" },
+        "workspaceType": { "type": "string", "enum": ["personal", "team"] },
+        "role": { "type": "string", "enum": ["owner", "admin", "developer", "security_auditor", "viewer"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "workspaceId", "workspaceName", "workspaceType", "role", "createdAt", "updatedAt"]
+    },
+    "WorkspaceInvitation": {
+      "title": "WorkspaceInvitation",
+      "description": "Invitation to join a workspace with a specific RBAC role.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "workspaceId": { "type": "string" },
+        "workspaceName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "developer", "security_auditor", "viewer"] },
+        "status": { "type": "string", "enum": ["pending", "accepted", "revoked"] },
+        "invitedBy": { "type": "string" },
+        "invitedByName": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "workspaceId", "workspaceName", "email", "role", "status", "invitedBy", "invitedByName", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Monitored deployment project inside a workspace.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "workspaceId": { "type": "string" },
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "description": { "type": "string" },
+        "framework": { "type": "string" },
+        "githubRepoFullName": { "type": "string" },
+        "githubBranch": { "type": "string" },
+        "githubLastCommitSha": { "type": "string" },
+        "environment": { "type": "string", "enum": ["development", "staging", "production"] },
+        "stableVersion": { "type": "string" },
+        "candidateVersion": { "type": "string" },
+        "targetUrl": { "type": "string" },
+        "candidateUrl": { "type": "string" },
+        "healthCheckPath": { "type": "string" },
+        "transactionTemplateId": { "type": "string" },
+        "authorizedTarget": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "workspaceId", "name", "slug", "environment", "stableVersion", "candidateVersion", "authorizedTarget", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time workspace notification for deployments, failures, rollbacks, or team invitations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "workspaceId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": [
+            "deployment_started",
+            "deployment_promoted",
+            "transaction_failed",
+            "auto_rollback",
+            "recovery_verified",
+            "incident_escalated",
+            "team_invitation",
+            "integration_failure",
+            "security_alert",
+            "approval_requested"
+          ]
+        },
+        "severity": { "type": "string", "enum": ["info", "success", "warning", "error"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "actorUid": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "workspaceId", "type", "severity", "title", "message", "read", "actorUid", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable compliance audit record inside a workspace.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "workspaceId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "resourceId": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": {
+          "type": "string",
+          "enum": [
+            "login",
+            "project_created",
+            "project_updated",
+            "project_archived",
+            "project_deleted",
+            "policy_changed",
+            "release_initiated",
+            "stage_promoted",
+            "manual_rollback",
+            "auto_rollback",
+            "recovery_verified",
+            "incident_escalated",
+            "transaction_journey_saved",
+            "workspace_created",
+            "workspace_updated",
+            "member_invited",
+            "member_updated",
+            "member_removed",
+            "integration_updated",
+            "release_approved",
+            "release_rejected",
+            "deployment_gate_blocked",
+            "kill_switch_activated",
+            "kill_switch_deactivated",
+            "circuit_breaker_tripped",
+            "slo_updated",
+            "resilience_experiment_run",
+            "session_revoked",
+            "config_restored"
+          ]
+        },
+        "summary": { "type": "string" },
+        "previousState": { "type": "string" },
+        "resultingState": { "type": "string" },
+        "correlationId": { "type": "string" },
+        "outcome": { "type": "string", "enum": ["success", "blocked", "failed"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "workspaceId", "actorUid", "actorEmail", "action", "summary", "createdAt"]
+    },
+    "IntegrationConfig": {
+      "title": "IntegrationConfig",
+      "description": "Non-secret workspace integration metadata (no API keys stored in Firestore).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "workspaceId": { "type": "string" },
+        "provider": { "type": "string", "enum": ["aws", "github", "gemini", "docker", "cloudwatch", "grafana", "prometheus", "dynamodb"] },
+        "enabled": { "type": "boolean" },
+        "region": { "type": "string" },
+        "endpoint": { "type": "string" },
+        "repository": { "type": "string" },
+        "notes": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "workspaceId", "provider", "enabled", "updatedBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner user profile."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII document for the user."
+    },
+    "/workspaceMemberships/{membershipId}": {
+      "schema": { "$ref": "#/entities/WorkspaceMembershipIndex" },
+      "description": "User workspace membership index."
+    },
+    "/workspaceInvitations/{invitationId}": {
+      "schema": { "$ref": "#/entities/WorkspaceInvitation" },
+      "description": "Workspace invitations."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Tenant workspaces."
+    },
+    "/workspaces/{workspaceId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/WorkspaceMember" },
+      "description": "Workspace members and RBAC roles."
+    },
+    "/workspaces/{workspaceId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Workspace projects."
+    },
+    "/workspaces/{workspaceId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Workspace notifications."
+    },
+    "/workspaces/{workspaceId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable workspace audit trail."
+    },
+    "/workspaces/{workspaceId}/integrations/{providerId}": {
+      "schema": { "$ref": "#/entities/IntegrationConfig" },
+      "description": "Workspace integration metadata."
+    }
+  }
+}
